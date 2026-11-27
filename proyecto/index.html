@@ -1,5 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alexandra Zeledon Ovares · Freelance Cloud &amp; Web</title><meta name="description" content="Portafolio freelance de Alexandra Zeledon Ovares: sitios web y arquitectura en la nube con propósito."><meta name="theme-color" content="#0B2A5B"><link rel="icon" href="../favicon-alexandra.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../favicon-180.png"></head><body><link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/css/glightbox.min.css">
 <style>
 :root{--navy:#0B2A5B;--navy2:#071d42;--white:#F4F6F9;--teal:#14B8A6;--teal-d:#0E8F81;--ink:#1E293B;--gray:#94A3B8;--r:16px}
 *{box-sizing:border-box}
@@ -20,7 +22,7 @@ header.top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,29,6
 nav.menu{margin-left:auto;display:flex;gap:4px;align-items:center}
 nav.menu a{text-decoration:none;padding:8px 12px;border-radius:8px;font-size:.92rem;color:#cbd5e1;transition:.2s}
 nav.menu a:hover,nav.menu a.on{color:#fff;background:rgba(20,184,166,.16)}
-.lang{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:2px}
+.lang{display:flex;margin-left:8px;flex:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:2px}
 .lang button{background:none;border:0;color:#cbd5e1;font:600 .8rem 'Montserrat';padding:6px 12px;border-radius:999px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--teal);color:var(--navy2)}
 .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:0;cursor:pointer;font:600 .92rem 'Montserrat';padding:12px 22px;border-radius:999px;transition:transform .2s,box-shadow .2s,background .2s}
@@ -71,7 +73,7 @@ p.sub{color:#cbd5e1;max-width:40em;margin:0 0 36px} section.light p.sub{color:#4
 .kpi{background:rgba(255,255,255,.06);border-radius:var(--r);padding:16px;text-align:center}
 .kpi b{display:block;font:800 1.9rem 'Montserrat';color:var(--teal)} .kpi span{font-size:.8rem;color:#cbd5e1}
 /* services */
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
 .card{background:#fff;border-radius:var(--r);padding:24px;box-shadow:0 8px 30px rgba(11,42,91,.08);transition:transform .3s,box-shadow .3s;border:1px solid #E2E8F0}
 .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,42,91,.16)}
 .card svg{width:54px;height:54px;margin-bottom:12px}
@@ -80,7 +82,23 @@ p.sub{color:#cbd5e1;max-width:40em;margin:0 0 36px} section.light p.sub{color:#4
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
 .filters button{background:transparent;border:1.5px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;font:600 .82rem 'Montserrat';padding:8px 16px;cursor:pointer;transition:.2s}
 .filters button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--navy2)}
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gal-sw{padding:6px 4px 56px!important}
+.gal-sw .swiper-slide{height:auto;display:flex}
+.gal-sw .swiper-pagination-bullet{background:#cbd5e1;opacity:.5}
+.gal-sw .swiper-pagination-bullet-active{background:var(--teal);opacity:1;width:22px;border-radius:6px}
+.swnav{display:flex;gap:10px;justify-content:flex-end;margin:-8px 0 16px}
+.swnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:1.1rem;cursor:pointer;transition:.2s}
+.swnav button:hover{background:var(--teal);color:var(--navy2);border-color:var(--teal)}
+.swnav button.swiper-button-disabled{opacity:.35;cursor:default}
+.work .chips{margin:10px 0 0;gap:6px}.work .chip{font-size:.72rem;padding:4px 9px}
+.glbx{font-family:'Open Sans',sans-serif;color:var(--ink)}
+.glbx .th{height:130px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0B2A5B,#134a8c);border-radius:12px;margin-bottom:16px}
+.glbx .th svg{width:72px;height:72px}
+.glbx h3{font-family:'Montserrat',sans-serif;margin:0 0 8px;color:var(--navy);font-size:1.3rem}
+.glbx p{margin:0 0 6px;line-height:1.6}
+.glbx h4{font:800 .75rem 'Montserrat';letter-spacing:2px;text-transform:uppercase;color:var(--teal-d);margin:14px 0 0}
+.glbx .chip{background:#E6F7F5;border-color:#A7E6DE;color:#0b6b61}
+.gslide-inline{border-radius:18px;overflow:hidden}
 .work{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);overflow:hidden;cursor:pointer;text-align:left;color:inherit;padding:0;font:inherit;transition:transform .3s,border-color .3s;display:flex;flex-direction:column;width:100%}
 .work:hover{transform:translateY(-6px);border-color:var(--teal)}
 .work.hide{display:none}
@@ -90,13 +108,6 @@ p.sub{color:#cbd5e1;max-width:40em;margin:0 0 36px} section.light p.sub{color:#4
 .work .b{padding:16px 18px 18px}
 .work h3{margin:0 0 4px;font-size:1.05rem} .work p{margin:0;font-size:.88rem;color:#cbd5e1}
 .work .more{display:inline-block;margin-top:10px;font:600 .78rem 'Montserrat';color:var(--teal)}
-dialog{border:0;border-radius:20px;padding:0;max-width:520px;width:calc(100% - 32px);background:var(--white);color:var(--ink)}
-dialog::backdrop{background:rgba(7,29,66,.75);backdrop-filter:blur(4px)}
-dialog .th{height:130px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0B2A5B,#134a8c)}
-dialog .th svg{width:72px;height:72px}
-dialog .bd{padding:22px 26px 26px} dialog h3{margin:0 0 8px;color:var(--navy);font-size:1.3rem}
-dialog .chips .chip{background:#E6F7F5;border-color:#A7E6DE;color:#0b6b61}
-.x{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.9);cursor:pointer;font-size:1.1rem}
 /* pricing */
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
 .plan{background:#fff;border-radius:var(--r);padding:28px 24px;border:1px solid #E2E8F0;display:flex;flex-direction:column;transition:transform .3s}
@@ -130,9 +141,9 @@ footer{background:var(--navy2);padding:34px 0;border-top:1px solid rgba(255,255,
 #wa{bottom:86px;background:#25D366;text-decoration:none}
 #up{bottom:20px;background:var(--teal);color:var(--navy2);opacity:0;pointer-events:none;font-size:1.3rem;font-weight:800}
 #up.show{opacity:1;pointer-events:auto}
-@media(max-width:980px){.grid4{grid-template-columns:repeat(2,1fr)}.gal{grid-template-columns:repeat(2,1fr)}.story,.cgrid,.heroin{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.extras{grid-template-columns:repeat(2,1fr)}#lottie{width:200px}}
-@media(max-width:760px){.burger{display:block;margin-left:auto}nav.menu{display:none;position:absolute;top:64px;left:0;right:0;background:#071d42;flex-direction:column;align-items:stretch;padding:12px 20px 18px}nav.menu.open{display:flex}.lang{margin-left:0}.dl{display:none}}
-@media(max-width:560px){.grid4,.gal,.extras{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr 1fr}section.ch{padding:72px 0}}
+@media(max-width:980px){.story,.cgrid,.heroin{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.extras{grid-template-columns:repeat(2,1fr)}#lottie{width:200px}}
+@media(max-width:760px){.burger{display:block;margin-left:8px}.lang{margin-left:auto}nav.menu{display:none;position:absolute;top:64px;left:0;right:0;background:#071d42;flex-direction:column;align-items:stretch;padding:12px 20px 18px}nav.menu.open{display:flex}.dl{display:none}}
+@media(max-width:560px){.extras{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr 1fr}section.ch{padding:72px 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 
@@ -141,13 +152,13 @@ footer{background:var(--navy2);padding:34px 0;border-top:1px solid rgba(255,255,
 
 <header class="top"><div class="wrap bar">
   <a class="brand" href="#inicio" aria-label="Alexandra Zeledon Ovares"><svg width="34" height="34" viewBox="0 0 200 200" aria-hidden="true"><path d="M40 182L100 26l60 156" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 120q34 12 68 0" fill="none" stroke="#14B8A6" stroke-width="17" stroke-linecap="round"/></svg><span>Alexandra<small>ZELEDON OVARES</small></span></a>
-  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
   <nav class="menu" id="menu" aria-label="Principal">
     <a href="#historia" data-i18n="nav1">Historia</a><a href="#servicios" data-i18n="nav2">Servicios</a>
     <a href="#galeria" data-i18n="nav3">Galería</a><a href="#precios" data-i18n="nav4">Precios</a><a href="#contacto" data-i18n="nav5">Contacto</a>
-    <div class="lang" role="group" aria-label="Idioma / Language"><button id="bES" aria-pressed="true">ES</button><button id="bEN" aria-pressed="false">EN</button></div>
     <a class="btn p sm dl" id="cvTop" href="cv/Alexandra-Zeledon-CV-ES.pdf" download data-i18n="cv">Descargar CV</a>
   </nav>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button id="bES" aria-pressed="true">ES</button><button id="bEN" aria-pressed="false">EN</button></div>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
 </div></header>
 
 <main>
@@ -173,14 +184,15 @@ footer{background:var(--navy2);padding:34px 0;border-top:1px solid rgba(255,255,
     <div class="tl">
       <div class="step rv l"><h3 data-i18n="st1h">Origen</h3><p data-i18n="st1p">Emprendí un negocio de venta minorista con ventas en vivo. Ahí aprendí a escuchar clientes, resolver rápido y cuidar cada detalle.</p></div>
       <div class="step rv l"><h3 data-i18n="st2h">Formación</h3><p data-i18n="st2p">Estudié Ingeniería del Software en CENFOTEC: bases de datos, programación y arquitectura de software.</p></div>
+      <div class="step rv l"><h3 data-i18n="st4h">Finanzas y nube</h3><p data-i18n="st4p">Como Financial Account Manager trabajé de cerca con facturación (billing) y cuentas de clientes. Esa experiencia, sumada a mis certificaciones en AWS Solutions Architect e Inteligencia Artificial, me permite ver la nube también desde los números.</p></div>
       <div class="step rv l"><h3 data-i18n="st3h">Propósito</h3><p data-i18n="st3p">Hoy combino AWS, C# y diseño web para construir soluciones escalables, de costo optimizado y fáciles de usar.</p></div>
     </div>
     <div class="skillbox rv">
       <h3 data-i18n="tech">Habilidades técnicas</h3>
-      <div class="chips"><span class="chip">AWS</span><span class="chip">C# / .NET</span><span class="chip">ASP.NET Core MVC</span><span class="chip">SQL Server</span><span class="chip">C4 · UML · BPMN</span><span class="chip">Git / GitHub</span><span class="chip">HTML · CSS · JS</span></div>
+      <div class="chips"><span class="chip">AWS Solutions Architect</span><span class="chip">IA / GenAI</span><span class="chip">FinOps · Billing</span><span class="chip">C# / .NET</span><span class="chip">ASP.NET Core MVC</span><span class="chip">SQL Server</span><span class="chip">C4 · UML · BPMN</span><span class="chip">Git / GitHub</span><span class="chip">HTML · CSS · JS</span></div>
       <h3 data-i18n="soft">Habilidades blandas</h3>
       <div class="chips" id="softchips"></div>
-      <div class="kpis"><div class="kpi"><b data-n="6">0</b><span data-i18n="k1">proyectos</span></div><div class="kpi"><b data-n="4">0</b><span data-i18n="k2">servicios</span></div><div class="kpi"><b data-n="2">0</b><span data-i18n="k3">idiomas</span></div></div>
+      <div class="kpis"><div class="kpi"><b data-n="9">0</b><span data-i18n="k1">proyectos</span></div><div class="kpi"><b data-n="5">0</b><span data-i18n="k2">servicios</span></div><div class="kpi"><b data-n="2">0</b><span data-i18n="k3">idiomas</span></div></div>
     </div>
   </div>
 </div></section>
@@ -193,6 +205,7 @@ footer{background:var(--navy2);padding:34px 0;border-top:1px solid rgba(255,255,
     <article class="card rv"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="40" rx="6" fill="#0B2A5B"/><rect x="6" y="10" width="52" height="9" rx="4" fill="#14B8A6"/><rect x="12" y="26" width="22" height="6" rx="3" fill="#F4F6F9"/><rect x="12" y="36" width="34" height="4" rx="2" fill="#94A3B8"/><rect x="38" y="25" width="14" height="8" rx="3" fill="#14B8A6"/></svg><h3 data-i18n="sv1h">Sitios web</h3><p data-i18n="sv1p">One Page, Multi Page, Storytelling y más. Rápidos, responsivos y con formulario, WhatsApp y galería.</p></article>
     <article class="card rv"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 46a12 12 0 0 1 1-24 16 16 0 0 1 31 4 10 10 0 0 1-2 20z" fill="#0B2A5B"/><path d="M24 40l8-8 8 8" stroke="#14B8A6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 data-i18n="sv2h">Arquitectura en AWS</h3><p data-i18n="sv2p">Diseño de arquitecturas escalables y revisión de costos para pagar solo lo que necesitas.</p></article>
     <article class="card rv"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="16" rx="20" ry="8" fill="#0B2A5B"/><path d="M12 16v14c0 4.4 9 8 20 8s20-3.6 20-8V16" fill="#134a8c"/><path d="M12 30v14c0 4.4 9 8 20 8s20-3.6 20-8V30" fill="#0B2A5B"/><circle cx="46" cy="30" r="3" fill="#14B8A6"/></svg><h3 data-i18n="sv3h">Backend y datos</h3><p data-i18n="sv3p">APIs y aplicaciones en C# y ASP.NET Core con bases de datos en SQL Server.</p></article>
+    <article class="card rv"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="10" height="40" rx="2" fill="#0B2A5B"/><rect x="24" y="26" width="10" height="28" rx="2" fill="#134a8c"/><rect x="40" y="38" width="10" height="16" rx="2" fill="#0B2A5B"/><path d="M12 8l16 12 12 6 14 8" stroke="#14B8A6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 26v8h-8" stroke="#14B8A6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 data-i18n="sv5h">Billing y optimización de costos</h3><p data-i18n="sv5p">Reviso tu factura de la nube, detecto gastos innecesarios y propongo ajustes (tamaño de recursos, planes de ahorro, alertas de presupuesto) para que pagues menos.</p></article>
     <article class="card rv"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 54L32 12l16 42" fill="none" stroke="#0B2A5B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 38q9 4 18 0" fill="none" stroke="#14B8A6" stroke-width="5" stroke-linecap="round"/></svg><h3 data-i18n="sv4h">Identidad web</h3><p data-i18n="sv4p">Logo, paleta 60-30-10, tipografías y favicon para que tu marca se vea profesional en línea.</p></article>
   </div>
 </div></section>
@@ -202,9 +215,10 @@ footer{background:var(--navy2);padding:34px 0;border-top:1px solid rgba(255,255,
   <h2 class="t rv" data-i18n="t3">Galería interactiva</h2>
   <p class="sub rv" data-i18n="s3">Filtra por tipo y abre cada proyecto para ver su descripción y tecnologías.</p>
   <div class="filters rv" role="group" aria-label="Filtros">
-    <button data-f="all" aria-pressed="true" data-i18n="f0">Todos</button><button data-f="web" aria-pressed="false">Web</button><button data-f="cloud" aria-pressed="false">Cloud</button><button data-f="backend" aria-pressed="false">Backend</button><button data-f="brand" aria-pressed="false" data-i18n="f4">Marca</button>
+    <button data-f="all" aria-pressed="true" data-i18n="f0">Todos</button><button data-f="web" aria-pressed="false">Web</button><button data-f="cloud" aria-pressed="false">Cloud</button><button data-f="backend" aria-pressed="false">Backend</button><button data-f="fin" aria-pressed="false" data-i18n="f5">Finanzas</button><button data-f="cert" aria-pressed="false" data-i18n="f6">Certificaciones</button><button data-f="brand" aria-pressed="false" data-i18n="f4">Marca</button>
   </div>
-  <div class="gal" id="gal"></div>
+  <div class="swnav"><button class="sw-prev" aria-label="Anterior / Previous">←</button><button class="sw-next" aria-label="Siguiente / Next">→</button></div>
+  <div class="swiper gal-sw"><div class="swiper-wrapper" id="gal"></div><div class="swiper-pagination"></div></div>
 </div></section>
 
 <section class="ch light" id="precios"><div class="wrap">
@@ -254,24 +268,31 @@ footer{background:var(--navy2);padding:34px 0;border-top:1px solid rgba(255,255,
 <a id="wa" class="fab" href="https://wa.me/5066230315" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 00-8.5 15.2L2 22l4.900-1.400A10 10 0 1012 2z"/><path fill="#25D366" d="M8.600 7.400c-.4.300-.8 1-.8 1.800 0 2.600 3 5.900 6 6.100.9.100 1.600-.5 1.900-1 .2-.4.100-.7-.1-.8l-1.400-.7c-.3-.1-.6 0-.8.2l-.4.500c-1-.4-2.200-1.600-2.600-2.600l.5-.4c.2-.2.300-.5.200-.8l-.6-1.400c-.1-.3-.7-.4-1.100-.1z"/></svg></a>
 <button id="up" class="fab" aria-label="Subir / Back to top">↑</button>
 
-<dialog id="dlg" aria-labelledby="dt"><button class="x" id="dx" aria-label="Cerrar / Close">✕</button><div class="th" id="dth"></div><div class="bd"><h3 id="dt"></h3><p id="dd"></p><div class="chips" id="dc"></div></div></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/js/glightbox.min.js"></script>
 <script>
 var CONFIG={whatsapp:"5066230315",formspree:"https://formspree.io/f/YOUR_ID",email:"ale_ovares@yahoo.com"};
 var ICONS={
  web:'<svg viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="40" rx="6" fill="#F4F6F9"/><rect x="6" y="10" width="52" height="9" rx="4" fill="#14B8A6"/><rect x="12" y="26" width="22" height="6" rx="3" fill="#0B2A5B"/><rect x="12" y="36" width="34" height="4" rx="2" fill="#94A3B8"/></svg>',
  cloud:'<svg viewBox="0 0 64 64"><path d="M20 46a12 12 0 0 1 1-24 16 16 0 0 1 31 4 10 10 0 0 1-2 20z" fill="#F4F6F9"/><path d="M24 40l8-8 8 8" stroke="#14B8A6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  backend:'<svg viewBox="0 0 64 64"><rect x="10" y="8" width="44" height="14" rx="4" fill="#F4F6F9"/><rect x="10" y="25" width="44" height="14" rx="4" fill="#14B8A6"/><rect x="10" y="42" width="44" height="14" rx="4" fill="#F4F6F9"/><circle cx="18" cy="15" r="2.5" fill="#0B2A5B"/><circle cx="18" cy="32" r="2.5" fill="#0B2A5B"/><circle cx="18" cy="49" r="2.5" fill="#0B2A5B"/></svg>',
+ fin:'<svg viewBox="0 0 64 64"><rect x="8" y="14" width="10" height="40" rx="2" fill="#F4F6F9"/><rect x="24" y="26" width="10" height="28" rx="2" fill="#94A3B8"/><rect x="40" y="38" width="10" height="16" rx="2" fill="#F4F6F9"/><path d="M12 8l16 12 12 6 14 8" stroke="#14B8A6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 26v8h-8" stroke="#14B8A6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ cert:'<svg viewBox="0 0 64 64"><circle cx="32" cy="26" r="17" fill="#F4F6F9"/><circle cx="32" cy="26" r="10" fill="none" stroke="#14B8A6" stroke-width="4"/><path d="M22 40l-4 18 14-7 14 7-4-18" fill="#14B8A6"/></svg>',
+ ai:'<svg viewBox="0 0 64 64"><rect x="14" y="14" width="36" height="36" rx="8" fill="#F4F6F9"/><path d="M22 6v8M32 6v8M42 6v8M22 50v8M32 50v8M42 50v8M6 22h8M6 32h8M6 42h8M50 22h8M50 32h8M50 42h8" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/><text x="32" y="39" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="18" fill="#0B2A5B">IA</text></svg>',
  brand:'<svg viewBox="0 0 200 200"><path d="M40 182L100 26l60 156" fill="none" stroke="#F4F6F9" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 120q34 12 68 0" fill="none" stroke="#14B8A6" stroke-width="17" stroke-linecap="round"/></svg>'
 };
 var WORKS=[
+ {id:"fam",cat:["fin","cloud"],ic:"fin",tech:["AWS Billing","Cost Explorer","Budgets","Savings Plans","FinOps"]},
+ {id:"saa",cat:["cert","cloud"],ic:"cert",tech:["AWS Solutions Architect","Well-Architected","EC2 · S3 · RDS","VPC · IAM"]},
+ {id:"aic",cat:["cert","cloud"],ic:"ai",tech:["Inteligencia Artificial","IA generativa","Prompt engineering"]},
  {id:"psa",cat:["web","backend"],ic:"web",tech:["ASP.NET Core MVC","C#","SQL Server","C4","UML"]},
  {id:"imed",cat:["cloud","web"],ic:"cloud",tech:["SaaS multitenant","BPMN","Casos de uso","Arquitectura"]},
  {id:"nat",cat:["backend"],ic:"backend",tech:["C#","API","Capas","SQL Server"]},
  {id:"idn",cat:["brand"],ic:"brand",tech:["SVG","Paleta 60-30-10","Montserrat","Open Sans"]},
  {id:"cot",cat:["brand","web"],ic:"web",tech:["Cotización","PDF","HTML/CSS","Español / English"]},
- {id:"por",cat:["web"],ic:"web",tech:["HTML","CSS","JavaScript","Lottie","GitHub Pages"]}
+ {id:"por",cat:["web"],ic:"web",tech:["HTML","CSS","JavaScript","Swiper","GLightbox","Lottie","GitHub Pages"]}
 ];
 var T={es:{
  skip:"Saltar al contenido",nav1:"Historia",nav2:"Servicios",nav3:"Galería",nav4:"Precios",nav5:"Contacto",cv:"Descargar CV",cvats:"Descargar versión ATS (texto plano)",
@@ -281,6 +302,7 @@ var T={es:{
  c1:"Capítulo 1 · Mi historia",t1:"De vender en vivo a diseñar en la nube",s1:"Una historia de curiosidad, trabajo constante y tecnología con sentido.",
  st1h:"Origen",st1p:"Emprendí un negocio de venta minorista con ventas en vivo. Ahí aprendí a escuchar clientes, resolver rápido y cuidar cada detalle.",
  st2h:"Formación",st2p:"Estudié Ingeniería del Software en CENFOTEC: bases de datos, programación y arquitectura de software.",
+ st4h:"Finanzas y nube",st4p:"Como Financial Account Manager trabajé de cerca con facturación (billing) y cuentas de clientes. Esa experiencia, sumada a mis certificaciones en AWS Solutions Architect e Inteligencia Artificial, me permite ver la nube también desde los números.",
  st3h:"Propósito",st3p:"Hoy combino AWS, C# y diseño web para construir soluciones escalables, de costo optimizado y fáciles de usar.",
  tech:"Habilidades técnicas",soft:"Habilidades blandas",softs:["Comunicación clara","Trabajo en equipo","Resolución de problemas","Autonomía","Servicio al cliente"],
  k1:"proyectos",k2:"servicios",k3:"idiomas",
@@ -288,9 +310,13 @@ var T={es:{
  sv1h:"Sitios web",sv1p:"One Page, Multi Page, Storytelling y más. Rápidos, responsivos y con formulario, WhatsApp y galería.",
  sv2h:"Arquitectura en AWS",sv2p:"Diseño de arquitecturas escalables y revisión de costos para pagar solo lo que necesitas.",
  sv3h:"Backend y datos",sv3p:"APIs y aplicaciones en C# y ASP.NET Core con bases de datos en SQL Server.",
+ sv5h:"Billing y optimización de costos",sv5p:"Reviso tu factura de la nube, detecto gastos innecesarios y propongo ajustes (tamaño de recursos, planes de ahorro, alertas de presupuesto) para que pagues menos.",
  sv4h:"Identidad web",sv4p:"Logo, paleta 60-30-10, tipografías y favicon para que tu marca se vea profesional en línea.",
- c3:"Capítulo 3 · Mis trabajos",t3:"Galería interactiva",s3:"Filtra por tipo y abre cada proyecto para ver su descripción y tecnologías.",f0:"Todos",f4:"Marca",more:"Ver detalle →",tl:"Tecnologías",
- w:{psa:["PSA – Pago por Servicios Ambientales","Plataforma web que conecta a propietarios de terrenos con un programa de pago por servicios ambientales. Tiene tres roles (propietario, ingeniero forestal y administrador), planes de sprint y diagramas C4 y UML."],
+ c3:"Capítulo 3 · Mis trabajos",t3:"Galería interactiva",s3:"Filtra por tipo y abre cada proyecto para ver su descripción y tecnologías.",f0:"Todos",f4:"Marca",f5:"Finanzas",f6:"Certificaciones",more:"Ver detalle →",tl:"Tecnologías",
+ w:{fam:["Billing y optimización de costos en la nube","Uso mi experiencia como Financial Account Manager para ayudar a empresas a entender su factura de AWS: analizo el gasto por servicio, detecto recursos sobredimensionados o sin uso, configuro presupuestos y alertas, y recomiendo planes de ahorro para reducir costos sin afectar el rendimiento."],
+  saa:["Certificación AWS Solutions Architect","Diseño de arquitecturas seguras, resilientes, de alto rendimiento y con costo optimizado siguiendo el AWS Well-Architected Framework."],
+  aic:["Certificación en Inteligencia Artificial","Conocimientos de IA e IA generativa aplicados a la nube: casos de uso para negocios, servicios administrados de AWS y uso responsable de la IA."],
+  psa:["PSA – Pago por Servicios Ambientales","Plataforma web que conecta a propietarios de terrenos con un programa de pago por servicios ambientales. Tiene tres roles (propietario, ingeniero forestal y administrador), planes de sprint y diagramas C4 y UML."],
   imed:["iMedical","Diseño conceptual de una aplicación SaaS multitenant para la gestión de clínicas, con modelado de procesos en BPMN, casos de uso y decisiones de arquitectura."],
   nat:["Nativa Solution","Backend por capas (API, lógica de aplicación y acceso a datos) con documentación detallada de los flujos y la arquitectura."],
   idn:["Identidad visual Alexandra Zeledon","Isotipo en forma de A, paleta azul y turquesa con regla 60-30-10, tipografías Montserrat y Open Sans, favicon y versiones del logo."],
@@ -313,6 +339,7 @@ en:{
  c1:"Chapter 1 · My story",t1:"From live selling to designing in the cloud",s1:"A story of curiosity, steady work and technology with meaning.",
  st1h:"Origin",st1p:"I started a retail business with live-stream sales. There I learned to listen to customers, solve problems fast and care about every detail.",
  st2h:"Education",st2p:"I studied Software Engineering at CENFOTEC: databases, programming and software architecture.",
+ st4h:"Finance and cloud",st4p:"As a Financial Account Manager I worked closely with billing and client accounts. That experience, together with my AWS Solutions Architect and Artificial Intelligence certifications, lets me see the cloud from the numbers side too.",
  st3h:"Purpose",st3p:"Today I combine AWS, C# and web design to build scalable, cost-optimized and easy-to-use solutions.",
  tech:"Technical skills",soft:"Soft skills",softs:["Clear communication","Teamwork","Problem solving","Self-management","Customer service"],
  k1:"projects",k2:"services",k3:"languages",
@@ -320,9 +347,13 @@ en:{
  sv1h:"Websites",sv1p:"One Page, Multi Page, Storytelling and more. Fast, responsive, with contact form, WhatsApp and gallery.",
  sv2h:"AWS architecture",sv2p:"Scalable architecture design and cost review so you only pay for what you need.",
  sv3h:"Backend and data",sv3p:"APIs and applications in C# and ASP.NET Core with SQL Server databases.",
+ sv5h:"Billing and cost optimization",sv5p:"I review your cloud bill, spot unnecessary spending and propose changes (right-sizing, savings plans, budget alerts) so you pay less.",
  sv4h:"Web identity",sv4p:"Logo, 60-30-10 palette, typography and favicon so your brand looks professional online.",
- c3:"Chapter 3 · My work",t3:"Interactive gallery",s3:"Filter by type and open each project to see its description and technologies.",f0:"All",f4:"Brand",more:"See details →",tl:"Technologies",
- w:{psa:["PSA – Payment for Environmental Services","Web platform connecting landowners with an environmental services payment program. Three roles (landowner, forestry engineer and administrator), sprint plans and C4 and UML diagrams."],
+ c3:"Chapter 3 · My work",t3:"Interactive gallery",s3:"Filter by type and open each project to see its description and technologies.",f0:"All",f4:"Brand",f5:"Finance",f6:"Certifications",more:"See details →",tl:"Technologies",
+ w:{fam:["Cloud billing and cost optimization","I use my Financial Account Manager experience to help companies understand their AWS bill: I analyze spending by service, spot oversized or idle resources, set up budgets and alerts, and recommend savings plans to cut costs without hurting performance."],
+  saa:["AWS Solutions Architect certification","Designing secure, resilient, high-performing and cost-optimized architectures following the AWS Well-Architected Framework."],
+  aic:["Artificial Intelligence certification","AI and generative AI knowledge applied to the cloud: business use cases, AWS managed services and responsible AI."],
+  psa:["PSA – Payment for Environmental Services","Web platform connecting landowners with an environmental services payment program. Three roles (landowner, forestry engineer and administrator), sprint plans and C4 and UML diagrams."],
   imed:["iMedical","Conceptual design of a multitenant SaaS application for clinic management, with BPMN process modeling, use cases and architecture decisions."],
   nat:["Nativa Solution","Layered backend (API, application logic and data access) with detailed documentation of flows and architecture."],
   idn:["Alexandra Zeledon visual identity","A-shaped monogram, blue and teal palette with the 60-30-10 rule, Montserrat and Open Sans typography, favicon and logo variants."],
@@ -340,21 +371,25 @@ en:{
 var lang="es";
 try{var sv=localStorage.getItem("lang");if(sv==="en"||sv==="es")lang=sv;}catch(e){}
 function $(s,r){return (r||document).querySelector(s)} function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
-function buildGallery(){var g=$("#gal");g.innerHTML="";WORKS.forEach(function(w){var d=T[lang].w[w.id];var b=document.createElement("button");b.className="work rv";b.setAttribute("data-cat",w.cat.join(" "));b.setAttribute("data-id",w.id);
- b.innerHTML='<div class="thumb">'+ICONS[w.ic]+'</div><div class="b"><h3>'+d[0]+'</h3><p>'+d[1].split(".")[0]+'.</p><span class="more">'+T[lang].more+'</span></div>';
- b.addEventListener("click",function(){openW(w.id)});g.appendChild(b);setTimeout(function(){b.classList.add("in")},50)});applyFilter()}
-var curF="all";function applyFilter(){$$("#gal .work").forEach(function(el){var ok=curF==="all"||el.getAttribute("data-cat").split(" ").indexOf(curF)>-1;el.classList.toggle("hide",!ok)})}
-function openW(id){var w=WORKS.filter(function(x){return x.id===id})[0],d=T[lang].w[id];$("#dth").innerHTML=ICONS[w.ic];$("#dt").textContent=d[0];$("#dd").textContent=d[1];
- $("#dc").innerHTML=w.tech.map(function(t){return '<span class="chip">'+t+'</span>'}).join("");var dl=$("#dlg");if(dl.showModal)dl.showModal();else dl.setAttribute("open","")}
+var swiper=null,lightbox=null,curF="all";
+function visibleWorks(){return WORKS.filter(function(w){return curF==="all"||w.cat.indexOf(curF)>-1})}
+function chips(t){return t.map(function(x){return '<span class="chip">'+x+'</span>'}).join("")}
+function buildGallery(){var list=visibleWorks(),L=T[lang];
+ var slides=list.map(function(w,i){var d=L.w[w.id];return '<div class="swiper-slide"><button class="work" data-i="'+i+'"><div class="thumb">'+ICONS[w.ic]+'</div><div class="b"><h3>'+d[0]+'</h3><p>'+d[1].split(". ")[0].replace(/\.$/,"")+'.</p><div class="chips">'+chips(w.tech.slice(0,3))+'</div><span class="more">'+L.more+'</span></div></button></div>'});
+ var els=list.map(function(w){var d=L.w[w.id];return {content:'<div class="glbx"><div class="th">'+ICONS[w.ic]+'</div><h3>'+d[0]+'</h3><p>'+d[1]+'</p><h4>'+L.tl+'</h4><div class="chips">'+chips(w.tech)+'</div></div>',width:"560px",height:"auto"}});
+ if(window.Swiper){if(!swiper){swiper=new Swiper(".gal-sw",{slidesPerView:1.1,spaceBetween:18,grabCursor:true,keyboard:{enabled:true},a11y:{enabled:true},navigation:{prevEl:".sw-prev",nextEl:".sw-next"},pagination:{el:".swiper-pagination",clickable:true},breakpoints:{560:{slidesPerView:2},980:{slidesPerView:3}}})}
+  swiper.removeAllSlides();swiper.appendSlide(slides);swiper.slideTo(0,0);swiper.update()}
+ else{$("#gal").innerHTML=slides.join("")}
+ if(window.GLightbox){if(lightbox)lightbox.destroy();lightbox=GLightbox({elements:els,loop:true,touchNavigation:true,closeOnOutsideClick:true})}
+ $$("#gal .work").forEach(function(b){b.addEventListener("click",function(){if(lightbox)lightbox.openAt(+b.getAttribute("data-i"))})})}
 function setLang(l){lang=l;try{localStorage.setItem("lang",l)}catch(e){}
  document.documentElement.lang=l;$$("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(T[l][k]!=null&&typeof T[l][k]==="string")el.textContent=T[l][k]});
  $("#softchips").innerHTML=T[l].softs.map(function(s){return '<span class="chip">'+s+'</span>'}).join("");
  $("#bES").setAttribute("aria-pressed",l==="es");$("#bEN").setAttribute("aria-pressed",l==="en");
  var U=l.toUpperCase();["#cvTop","#cvBtn"].forEach(function(s){$(s).href="cv/Alexandra-Zeledon-CV-"+U+".pdf"});$("#cvAts").href="cv/Alexandra-Zeledon-CV-ATS-"+U+".pdf";
- $("#lottie").setAttribute("aria-label",T[l].lottie);$("#dx").setAttribute("aria-label",T[l].close);buildGallery();document.title=l==="es"?"Alexandra Zeledon Ovares · Freelance Cloud & Web":"Alexandra Zeledon Ovares · Freelance Cloud & Web"}
+ $("#lottie").setAttribute("aria-label",T[l].lottie);buildGallery();document.title=l==="es"?"Alexandra Zeledon Ovares · Freelance Cloud & Web":"Alexandra Zeledon Ovares · Freelance Cloud & Web"}
 $("#bES").onclick=function(){setLang("es")};$("#bEN").onclick=function(){setLang("en")};
-$$(".filters button").forEach(function(b){b.onclick=function(){curF=b.getAttribute("data-f");$$(".filters button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});applyFilter()}});
-$("#dx").onclick=function(){$("#dlg").close()};$("#dlg").addEventListener("click",function(e){if(e.target===this)this.close()});
+$$(".filters button").forEach(function(b){b.onclick=function(){curF=b.getAttribute("data-f");$$(".filters button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});buildGallery()}});
 $("#burger").onclick=function(){var m=$("#menu");var o=m.classList.toggle("open");this.setAttribute("aria-expanded",o)};$$("#menu a").forEach(function(a){a.addEventListener("click",function(){$("#menu").classList.remove("open")})});
 /* network */
 (function(){var svg=$("#net"),NS="http://www.w3.org/2000/svg",pts=[],n=26;for(var i=0;i<n;i++)pts.push([Math.random()*1200,Math.random()*800]);
