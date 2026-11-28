@@ -136,6 +136,31 @@ select option{color:#111}
 /* footer */
 footer{background:var(--navy2);padding:34px 0;border-top:1px solid rgba(255,255,255,.08);font-size:.88rem;color:#cbd5e1}
 .fin{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+/* light theme */
+.theme{flex:none;margin-left:8px;width:38px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:none;color:#fff;font-size:1rem;cursor:pointer;display:grid;place-items:center}
+.theme:hover{border-color:var(--teal)}
+html.light body{background:#F4F6F9;color:var(--ink)}
+html.light header.top{background:rgba(255,255,255,.92);border-bottom-color:#E2E8F0}
+html.light .brand{color:var(--navy)}html.light header .brand svg path:first-child,html.light footer .brand svg path:first-child{stroke:var(--navy)}
+html.light nav.menu a{color:#334155}html.light nav.menu a:hover,html.light nav.menu a.on{color:var(--navy)}
+html.light .lang,html.light .theme,html.light .burger,html.light .filters button,html.light .swnav button{border-color:#CBD5E1;color:var(--navy)}
+html.light .lang button{color:#334155}html.light .lang button[aria-pressed=true]{color:#fff;background:var(--teal-d)}
+html.light .hero{background:linear-gradient(160deg,#F4F6F9 0%,#E6F7F5 100%)}
+html.light .hero p.lead,html.light p.sub,html.light .step p,html.light .kpi span,html.light .work p,html.light .lk small{color:#475569}
+html.light .btn.o{color:var(--navy);border-color:var(--navy)}
+html.light .eyebrow,html.light .chap,html.light .hero h1 em,html.light .skillbox h3,html.light .kpi b,html.light .work .more{color:var(--teal-d)}html.light .chap:after{background:var(--teal-d)}
+html.light section.dark{background:#fff;color:var(--ink)}
+html.light .step:before{background:#fff}
+html.light .chip{background:#E6F7F5;border-color:#A7E6DE;color:#0b6b61}
+html.light .kpi{background:#F4F6F9}
+html.light .work,html.light .lk{background:#fff;border-color:#E2E8F0;box-shadow:0 8px 24px rgba(11,42,91,.08)}
+html.light .filters button[aria-pressed=true]{background:var(--teal-d);border-color:var(--teal-d);color:#fff}
+html.light input,html.light textarea,html.light select{background:#fff;border-color:#CBD5E1;color:var(--ink)}
+html.light .msg.ok{color:#0E8F81}html.light .msg.er{color:#b91c1c}
+html.light footer{background:#fff;color:#475569;border-top-color:#E2E8F0}
+html.light .gal-sw .swiper-pagination-bullet{background:#94A3B8}
+@media(max-width:760px){html.light nav.menu{background:#fff;border-bottom:1px solid #E2E8F0}}
+@media(max-width:420px){.brand small{display:none}.lang button{padding:6px 9px}}
 /* floating */
 .fab{position:fixed;right:18px;z-index:55;width:54px;height:54px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .25s,opacity .25s}
 .fab:hover{transform:scale(1.1)}
@@ -158,6 +183,7 @@ footer{background:var(--navy2);padding:34px 0;border-top:1px solid rgba(255,255,
     <a href="#galeria" data-i18n="nav3">Galería</a><a href="#precios" data-i18n="nav4">Precios</a><a href="#contacto" data-i18n="nav5">Contacto</a>
     <a class="btn p sm dl" id="cvTop" href="cv/cv-ats-es.pdf" download="Alexandra-Zeledon-CV-ES.pdf" data-i18n="cv">Descargar CV</a>
   </nav>
+  <button class="theme" id="theme" aria-label="Modo claro" aria-pressed="false">☀</button>
   <div class="lang" role="group" aria-label="Idioma / Language"><button id="bES" aria-pressed="true">ES</button><button id="bEN" aria-pressed="false">EN</button></div>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
 </div></header>
@@ -412,6 +438,9 @@ $("#form").addEventListener("submit",function(ev){ev.preventDefault();var m=$("#
  if(CONFIG.formspree.indexOf("YOUR_ID")>-1){m.className="msg ok";m.textContent=T[lang].mailto;location.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent("Cotización web: "+d.type)+"&body="+encodeURIComponent(d.message+"\n\n"+d.name+" · "+d.email);return}
  m.className="msg";m.textContent="…";
  fetch(CONFIG.formspree,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;m.className="msg ok";m.textContent=T[lang].okm;f.reset()}).catch(function(){m.className="msg er";m.textContent=T[lang].fail})});
-setLang(lang);
+function setTheme(t){document.documentElement.classList.toggle("light",t==="light");var b=$("#theme");b.textContent=t==="light"?"☾":"☀";b.setAttribute("aria-pressed",t==="light");b.setAttribute("aria-label",t==="light"?(lang==="es"?"Modo oscuro":"Dark mode"):(lang==="es"?"Modo claro":"Light mode"));try{localStorage.setItem("theme",t)}catch(e){}}
+var th="dark";try{if(localStorage.getItem("theme")==="light")th="light"}catch(e){}
+$("#theme").onclick=function(){setTheme(document.documentElement.classList.contains("light")?"dark":"light")};
+setLang(lang);setTheme(th);
 </script>
 </body></html>
